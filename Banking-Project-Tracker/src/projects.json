@@ -1,0 +1,180 @@
+{
+  "projects": [
+    {
+      "id": "p2",
+      "name": "Mobile App Launch",
+      "status": "In Progress",
+      "deadline": "2025-02-15",
+      "tasks": [
+        {
+          "id": "t2",
+          "title": "Implement authentication",
+          "description": "Add login, register, password reset API.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2025-01-25",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "title": "Push to Play Store",
+          "description": "Package APK and upload for internal testing.",
+          "assignedTo": "David",
+          "dueDate": "2025-02-10",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "HR Management System",
+      "status": "In Progress",
+      "deadline": "2025-06-30",
+      "tasks": [
+        {
+          "id": "t10",
+          "title": "Employee CRUD",
+          "description": "Create, read, update, delete employees.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2025-03-15",
+          "completed": true
+        },
+        {
+          "id": "t11",
+          "title": "Attendance module",
+          "description": "Daily attendance, leave requests.",
+          "assignedTo": "Grace",
+          "dueDate": "2025-04-10",
+          "completed": true
+        },
+        {
+          "id": "t12",
+          "title": "Payroll system",
+          "description": "Monthly salary automation.",
+          "assignedTo": "Kola",
+          "dueDate": "2025-05-01",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "Inventory Tracking System",
+      "status": "In Progress",
+      "deadline": "2025-03-20",
+      "tasks": [
+        {
+          "id": "t14",
+          "title": "Stock movement tracking",
+          "description": "Track incoming & outgoing items.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2025-02-20",
+          "completed": false
+        },
+        {
+          "id": "t15",
+          "title": "Low-stock alerts",
+          "description": "Send notifications when items fall below threshold.",
+          "assignedTo": "Rita",
+          "dueDate": "2025-03-10",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "name": "School Portal",
+      "status": "Not Started",
+      "deadline": "2025-08-15",
+      "tasks": [
+        {
+          "id": "t16",
+          "title": "Student registration",
+          "description": "Allow students to register and view profiles.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2025-05-10",
+          "completed": false
+        },
+        {
+          "id": "t17",
+          "title": "Result upload",
+          "description": "Teachers can upload exam scores.",
+          "assignedTo": "Segun",
+          "dueDate": "2025-06-20",
+          "completed": false
+        },
+        {
+          "id": "t18",
+          "title": "Parent dashboard",
+          "description": "Parents can track student progress.",
+          "assignedTo": "Fatima",
+          "dueDate": "2025-07-15",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "name": "Restaurant Ordering System",
+      "status": "In Progress",
+      "deadline": "2025-05-02",
+      "tasks": [
+        {
+          "id": "t19",
+          "title": "Menu CRUD",
+          "description": "Admin can add meals, prices, categories.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2025-03-01",
+          "completed": true
+        },
+        {
+          "id": "t20",
+          "title": "Order dashboard",
+          "description": "Track live incoming orders.",
+          "assignedTo": "Henry",
+          "dueDate": "2025-03-20",
+          "completed": true
+        },
+        {
+          "id": "t21",
+          "title": "Delivery module",
+          "description": "Assign delivery riders and update order status.",
+          "assignedTo": "Janet",
+          "dueDate": "2025-04-10",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "name": "Event Booking Platform",
+      "status": "Completed",
+      "deadline": "2024-11-30",
+      "tasks": [
+        {
+          "id": "t22",
+          "title": "Venue listing page",
+          "description": "Users can browse event venues with filters.",
+          "assignedTo": "Lola",
+          "dueDate": "2024-10-15",
+          "completed": false
+        },
+        {
+          "id": "t23",
+          "title": "Booking calendar",
+          "description": "Check available dates and book events.",
+          "assignedTo": "Ibraheem",
+          "dueDate": "2024-10-25",
+          "completed": false
+        },
+        {
+          "id": "t24",
+          "title": "Payment integration",
+          "description": "Allow secure payments for bookings.",
+          "assignedTo": "Samuel",
+          "dueDate": "2024-11-05",
+          "completed": false
+        }
+      ]
+    }
+  ]
+}
