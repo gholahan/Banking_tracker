@@ -1,5 +1,5 @@
 import React from 'react'
-import { createBrowserRouter, createRoutesFromElements, useNavigate } from 'react-router-dom'
+import { createBrowserRouter, createRoutesFromElements } from 'react-router-dom'
 import { Route, RouterProvider } from 'react-router-dom'
 import HomePage from './Pages/HomePage'
 import EditTaskPage from './Pages/EditTaskPage'
@@ -11,6 +11,11 @@ import AddTask from './Pages/AddTask'
 import axios from 'axios'
 import {ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import WelcomePage from './Pages/WelcomePage'
+import LogIn from './Pages/LogIn'
+import SignUp from './Pages/SignUp'
+import ProtectedRoute from './routes/ProtectedRoute'
+import PublicRoute from './routes/PublicRoute'
 
 const App = () => {
 
@@ -20,11 +25,19 @@ const App = () => {
 
   const route = createBrowserRouter(createRoutesFromElements(
     <>
+     <Route element ={<ProtectedRoute/>}>
     <Route path='/' element={<HomePage/>}/>
     <Route path='/add-task' element={<AddTask/>}/>
     <Route path='/view-project/:id' element={<ViewProjectPage DeleteProject = {DeleteProject}/>} loader={loader}/>
     <Route path='/edit-project' element={<EditProjectPage/>}/>
     <Route path='/add-project' element ={<AddProject/>}/>
+    </Route>
+
+     <Route element ={<PublicRoute/>}>
+       <Route path='/welcome' element ={<WelcomePage/>}/>
+    <Route path='/login' element ={<LogIn/>}/>
+    <Route path='/signup' element={<SignUp/>}/>
+    </Route>
     </>
   ))
 

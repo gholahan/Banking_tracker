@@ -12,7 +12,7 @@
           "description": "Add login, register, password reset API.",
           "assignedTo": "Ibraheem",
           "dueDate": "2025-01-25",
-          "completed": true
+          "completed": false
         },
         {
           "id": "t3",
@@ -68,7 +68,7 @@
           "description": "Track incoming & outgoing items.",
           "assignedTo": "Ibraheem",
           "dueDate": "2025-02-20",
-          "completed": false
+          "completed": true
         },
         {
           "id": "t15",
@@ -76,7 +76,7 @@
           "description": "Send notifications when items fall below threshold.",
           "assignedTo": "Rita",
           "dueDate": "2025-03-10",
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -92,7 +92,7 @@
           "description": "Allow students to register and view profiles.",
           "assignedTo": "Ibraheem",
           "dueDate": "2025-05-10",
-          "completed": false
+          "completed": true
         },
         {
           "id": "t17",
@@ -100,7 +100,7 @@
           "description": "Teachers can upload exam scores.",
           "assignedTo": "Segun",
           "dueDate": "2025-06-20",
-          "completed": false
+          "completed": true
         },
         {
           "id": "t18",
@@ -140,7 +140,7 @@
           "description": "Assign delivery riders and update order status.",
           "assignedTo": "Janet",
           "dueDate": "2025-04-10",
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -164,7 +164,7 @@
           "description": "Check available dates and book events.",
           "assignedTo": "Ibraheem",
           "dueDate": "2024-10-25",
-          "completed": false
+          "completed": true
         },
         {
           "id": "t24",

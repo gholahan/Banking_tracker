@@ -3,6 +3,7 @@ import ProjectListing from "../Components/ProjectListing";
 import AddProject from "./AddProject";
 import { useProjectActions } from "../Hooks/useProject";
 import Spinner from "@/Components/Spinner";
+import {logout} from '../firebase/auth'
 
 const Home = () => {
   const [openModal, setOpenModal] = useState(false);
@@ -11,9 +12,18 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* NAVBAR */}
-      <header className="w-full bg-white shadow-sm p-4">
-        <h1 className="text-2xl font-semibold">Project Manager</h1>
+     <header className="flex items-center justify-between w-full bg-white shadow-sm px-6 py-3">
+        <h1 className="text-2xl font-semibold text-gray-800">
+          Project Manager
+        </h1>
+          <button
+            onClick={logout}
+            className="rounded-md border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition"
+          >
+            Log out
+          </button>
       </header>
+
 
       {/* PAGE WRAPPER */}
       <div className="max-w-7xl mx-auto px-4 py-10">
@@ -34,16 +44,21 @@ const Home = () => {
           <AddProject closeModal={() => setOpenModal(false)} addProject={addProject} />
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {loading? Spinner :( projects.map((project) => (
-            <ProjectListing
-              toggleTask={toggleTask}
-              key={project.id}
-              project={project}
-              tasks={project.tasks}
-            />
-          )))}
-        </div>
+        {loading ? (
+            <Spinner />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <ProjectListing
+                  key={project.id}
+                  toggleTask={toggleTask}
+                  project={project}
+                  tasks={project.tasks}
+                />
+              ))}
+            </div>
+          )}
+
       </div>
     </div>
   );
