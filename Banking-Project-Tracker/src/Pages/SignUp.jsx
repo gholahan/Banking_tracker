@@ -7,6 +7,8 @@ import * as Yup from 'yup'
 import FormInput from '@/components/Input';
 import { signUpWithEmail } from '@/firebase/auth';
 import { toast } from 'react-toastify';
+import { db } from '@/firebase/firebase'; 
+import {doc,setDoc, serverTimestamp} from 'firebase/firestore'
 
 const passwordRules = Yup.string()
     .min(8, "Password must be at least 8 characters")
@@ -32,28 +34,35 @@ const SignUp = () => {
       
       }),
 
-    onSubmit:async (val)=>{
-      try {
-        const userDetails = await signUpWithEmail(val.email, val.password);
-        console.log(userDetails.user);
-        console.log('User signed up successfully');
-      } catch (error) {
-        console.log('sign up error', error);
-        if(error.code === 'auth/email-already-in-use'){
-           setFieldError("email", "Email already in use")
-        }
-        if(error.code === 'auth/network-request-failed'){
-          toast.error('connect to internet')
-        }
+   onSubmit: async (val) => {
+    try {
+      const userDetails = await signUpWithEmail(val.email, val.password);
+
+      await setDoc(doc(db, 'users', userDetails.user.uid), {
+        uid: userDetails.user.uid,
+        fullname: val.fullname,
+        email: val.email,
+        number: val.number,
+        createdAt: serverTimestamp(),
+      });
+
+    } catch (error) {
+      if (error.code === 'auth/email-already-in-use') {
+        setFieldError("email", "Email already in use");
+      }
+      if (error.code === 'auth/network-request-failed') {
+        toast.error('connect to internet');
       }
     }
+  }
+
   })
 
    const {handleSubmit,setFieldError, isSubmitting} = formik;
    
   return (
     <div className="min-h-screen flex items-center justify-center bg-blue-200">
-      <div className='text-black text-center max-w-md h-full p-8 w-full rounded-lg shadow-lg'>
+      <div className='text-black text-center max-w-lg h-full p-8 w-full rounded-lg bg-white shadow-lg'>
         <form onSubmit={handleSubmit}>
           <Title title = {"Create your account"}/>
           <FormInput

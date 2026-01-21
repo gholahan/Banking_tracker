@@ -1,11 +1,19 @@
 import React from 'react'
 import { ClipLoader } from 'react-spinners'
 
+const override = {
+    display : 'block',
+    margin : '100px auto'
+}
+
 const Spinner = ({loading}) => {
   return (
-    <div className="flex justify-center items-center h-screen">
-      <ClipLoader size={50} color={"#123abc"} loading={loading} />
-    </div>
+   <ClipLoader
+   color='#4338ca'
+   loading = {loading}
+   cssOverride = {override}
+   size = {150}
+   />
   )
 }
 

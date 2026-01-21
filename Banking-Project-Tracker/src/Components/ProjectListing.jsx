@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const ProjectListing = ({project,tasks,toggleTask}) => {
+const ProjectListing = ({project,tasks}) => {
    return (
     <div className="bg-white rounded-xl shadow-md border p-5">
       
@@ -21,14 +21,12 @@ const ProjectListing = ({project,tasks,toggleTask}) => {
               className="mr-2"
               type="checkbox"
               checked={task.completed}
-              onClick={()=>{toggleTask(project.id, task.id)}}
             />
             <span className="text-sm">{task.title}</span>
             
           </li>
         ))}
       </ul>
-      {project.status}
       <div className="border border-gray-200 mb-5"></div>
 
       {/* VIEW DETAILS BUTTON */}

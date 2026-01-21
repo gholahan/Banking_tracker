@@ -1,36 +1,51 @@
 import Title from '@/components/Title'
 import React from 'react'
-import {Link} from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 const WelcomePage = () => {
   return (
-    <div className='h-screen flex items-center justify-center bg-blue-200'>
-       <div className='relative flex flex-col h-full max-w-md w-full text-center rounded-lg overfl  ow-hidden shadow-lg '>
-           <div className='flex-1 bg-cover bg-center bg-no-repeat' style={{ backgroundImage:"url('/images/welcome-bg.jpg')" }}> 
-             {/* wait till we have the image */}
-           </div>
-           <div className='-mt-16 z-10 rounded-t-2xl flex flex-col items-center bg-brown-100 p-5'>
-            <div className='h-1 w-14 bg-black rounded-full'></div>
-            <Title title={'Welcome Back'} classes={'text-3xl py-4.5 font-bold'}/>
-            <p className="mt-3 mb-10 text-sm leading-relaxed text-gray-700">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-50 px-4">
+      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div
+          className="hidden md:block bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/welcome-bg.jpg')", minHeight: 420 }}
+          aria-hidden="true"
+        >
+          <div className="w-full h-full bg-black/30 flex items-center justify-center">
+            <h2 className="text-white text-2xl font-bold">Banking Tracker</h2>
+          </div>
+        </div>
+
+        <div className="p-8 md:p-12 flex flex-col justify-center items-start">
+          <div className="w-full mb-4">
+            <Title title={'Welcome Back'} classes={'text-3xl md:text-4xl font-extrabold'} />
+            <p className="mt-3 text-sm md:text-base text-gray-600">
               We’re glad to see you. Pick up where you left off and enjoy a seamless experience designed just for you.
             </p>
-           
+          </div>
+
+          <div className="w-full mt-6 space-y-3">
             <Link
               to={'/login'}
-              className=' w-full bg-blue-700 text-black rounded-lg py-4 hover:bg-[#331dc2] transition-colors border-2 border-black'> 
-                 Sign in
+              className="block w-full md:w-auto text-center px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+            >
+              Sign in
             </Link>
+
             <Link
               to={'/signup'}
-              className=' w-full bg-white border-2 border-black text-gray-400 rounded-lg py-4 mt-5 hover:bg-[#7c341d] hover:text-white transition-colors'> 
-                 Create an Account
+              className="block w-full md:w-auto text-center px-6 py-3 border border-indigo-600 text-indigo-600 rounded-lg font-semibold hover:bg-indigo-50 transition-colors"
+            >
+              Create an Account
             </Link>
-            <a className='cursor-pointer text-black hover:text-gray-600 py-5 text-center text-md'>
+
+            <Link to={'/'} className="inline-block text-sm text-gray-600 hover:underline mt-2">
               Continue as Guest
-            </a> 
-           </div>
-       </div>
+            </Link>
+          </div>
+
+        </div>
+      </div>
     </div>
   )
 }

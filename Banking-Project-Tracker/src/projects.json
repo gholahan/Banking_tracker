@@ -12,7 +12,8 @@
           "description": "Add login, register, password reset API.",
           "assignedTo": "Ibraheem",
           "dueDate": "2025-01-25",
-          "completed": false
+          "completed": true
+          
         },
         {
           "id": "t3",
@@ -124,7 +125,7 @@
           "description": "Admin can add meals, prices, categories.",
           "assignedTo": "Ibraheem",
           "dueDate": "2025-03-01",
-          "completed": true
+          "completed": false
         },
         {
           "id": "t20",
@@ -132,7 +133,7 @@
           "description": "Track live incoming orders.",
           "assignedTo": "Henry",
           "dueDate": "2025-03-20",
-          "completed": true
+          "completed": false
         },
         {
           "id": "t21",
@@ -140,14 +141,14 @@
           "description": "Assign delivery riders and update order status.",
           "assignedTo": "Janet",
           "dueDate": "2025-04-10",
-          "completed": true
+          "completed": false
         }
       ]
     },
     {
       "id": "p9",
       "name": "Event Booking Platform",
-      "status": "Completed",
+      "status": "Not Started",
       "deadline": "2024-11-30",
       "tasks": [
         {

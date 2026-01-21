@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 const ProjectHeader = ({project}) => {
+  
+
   return (
     <div className="bg-white p-6 rounded-xl shadow mb-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
@@ -19,8 +21,9 @@ const ProjectHeader = ({project}) => {
               `}
             >
               <select
-              className='w-33 border-5 border-black/10 rounded-lg px-3 py-2'
-              name="" id="">
+              className=' border-2 border-black/10 rounded p-2'
+              
+              >
                 <option>Not started</option>
                 <option>In Progress</option>
                 <option>Completed</option>

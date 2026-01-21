@@ -59,7 +59,7 @@ const LogIn = () => {
    const { values, handleSubmit, setFieldValue, isSubmitting} = formik;
   return (
     <div className='flex items-center justify-center min-h-screen bg-blue-200'>
-        <div className='max-w-md w-full p-8 rounded-lg text-black shadow-md '>
+        <div className='max-w-md w-full p-8 rounded-lg text-black shadow-md bg-white'>
             <form onSubmit={handleSubmit}>
                  <Title title={'Sign in'}/>
             <FormInput
