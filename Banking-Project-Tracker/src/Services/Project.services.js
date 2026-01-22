@@ -53,3 +53,9 @@ export const toggleTaskCompletion = async (projectId, taskId) => {
     tasks: updatedTasks
   });
 };
+
+export const handlestSatusChange = async(projectId,newStatus)=>{
+  await axios.patch(`${API_URL}/${projectId}`, {
+    status:newStatus
+  });
+}

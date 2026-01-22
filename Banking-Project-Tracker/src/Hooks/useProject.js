@@ -1,5 +1,5 @@
 import { useRevalidator,useNavigate } from 'react-router-dom';
-import {deleteProject,deleteTask,addTaskToProject,getAllProjects,createProject, toggleTaskCompletion} from '../Services/Project.services';
+import {deleteProject,deleteTask,addTaskToProject,getAllProjects,createProject, toggleTaskCompletion, handlestSatusChange} from '../Services/Project.services';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
 import { useState } from "react";
@@ -76,12 +76,27 @@ export function useProjectActions() {
       toast.error('Error toggling task completion', error);
     }
   }
+
+  const handlestSatus =async (projectId,newStatus) =>{
+    setProjects(prev=>({
+      ...prev,
+      status:newStatus
+    }));
+
+    try {
+     await handlestSatusChange(projectId,newStatus)
+    } catch (error) {
+      toast.error( error )
+    }
+  }
+
   return {
     addTask,
     removeProject,
     removeTask,
     addProject,
     toggleTask,
+    handlestSatus,
     projects,
     loading,
   };

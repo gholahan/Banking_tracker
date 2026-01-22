@@ -4,7 +4,6 @@ import { FaArrowLeft } from "react-icons/fa";
 import AddTask from "./AddTask";
 import { useProjectActions } from "../Hooks/useProject";
 import TaskLists from "../Components/taskLists";
-import ProjectHeader from "../Components/ProjectHeader";
 import { Button } from "@/components/ui/button"
 import DeleteModal from "@/Components/DeleteModalConfirm";
 
@@ -13,8 +12,9 @@ const ViewProjectPage = () => {
   const project = useLoaderData(); // loads the project data
   const [openModal, setOpenModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [newStatus,setNewStatus] = useState(project.status);
 
-  const { addTask, removeProject, removeTask, toggleTask } = useProjectActions();
+  const { addTask, removeProject, removeTask, toggleTask,handlestSatus } = useProjectActions();
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
@@ -41,10 +41,15 @@ const ViewProjectPage = () => {
               </p>
             </div>
               <select
-              className=' border-2 border-black/10 rounded p-2'
-              id="status option"
+                value={newStatus}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setNewStatus(value);
+                  handlestSatus(project.id, value);
+                }}
+                className="border-2 border-black/10 rounded p-2"
               >
-                <option>Not started</option>
+                <option>Not Started</option>
                 <option>In Progress</option>
                 <option>Completed</option>
               </select>
